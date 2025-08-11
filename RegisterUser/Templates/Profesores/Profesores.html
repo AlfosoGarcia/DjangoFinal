@@ -1,0 +1,34 @@
+{% extends 'Layouts/AdminNavBar.html' %} {# Hereda el navbar desde layouts %}
+
+{% block contend %}
+<main class="container mt-5">
+    <h1 class="text-center text-primary mb-4">Profesores</h1>
+
+    <div class="row justify-content-center">
+        {% for profesor in profesor %}
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-secondary">{{ profesor.name }}</h4>
+
+                    <h6 class="text-muted">Información de contacto</h6>
+                    <p class="mb-1"><strong>Correo:</strong> {{ profesor.correo }}</p>
+                    <p><strong>Materia:</strong> {{ profesor.materia.tittle }}</p>
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <form action="{% url 'eliminar_profesor' profesor.id %}" method="post" onsubmit="return confirm('¿Estás seguro de que deseas eliminar a este profesor?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+
+                        <form action="{% url 'profesor_update' profesor.id %}" method="get">
+                            <button type="submit" class="btn btn-warning btn-sm">Actualizar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

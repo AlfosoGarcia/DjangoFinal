@@ -1,0 +1,50 @@
+body{
+    background-color: whitesmoke;
+    color: black;
+}
+
+.NavBar {
+    background-color: #404040;
+    padding: 15px 5px;
+    font-size: 30px;
+}
+
+.NavBar UL {
+    display: flex;
+    justify-content: space-between;
+}
+.NavBar ul li {
+    list-style: none;
+    
+}
+
+.NavBar ul li a {
+    text-decoration: none;
+    color: white;
+}
+.NavBar ul li a:hover {
+    color: blue;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background-color: #736f6fe4;
+    padding: 10px 20px;
+    margin-bottom: 2px;
+    color: black;
+}
+.Titulo {
+    text-align: center;
+}
+.input {
+    padding: 10px;
+    text-align: center;
+    display: block;
+}
+.botones   {
+    background-color: rgb(100, 43, 43);
+}

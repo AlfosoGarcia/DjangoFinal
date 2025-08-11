@@ -1,0 +1,22 @@
+{% extends 'Layouts/AdminNavBar.html' %}
+
+{% block contend %}
+
+<main>
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+
+            <form action="{% url 'Crear_Nueva_Materia' %}" method="post" class="card card-body">
+                <h1>Crear Materia</h1>
+                {{error}}
+
+                {% csrf_token %}
+                {{form}}
+                <button class="btn btn-primary">Guardar</button>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

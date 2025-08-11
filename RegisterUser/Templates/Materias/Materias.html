@@ -1,0 +1,32 @@
+{% extends 'Layouts/AdminNavBar.html' %}
+
+{% block contend %}
+<main class="container mt-5">
+    <h1 class="text-center text-primary mb-4">Materias</h1>
+
+    <div class="row justify-content-center">
+        {% for materia in materias %}
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-secondary">{{ materia.tittle }}</h4>
+                    <h4>{{materai.description}}</h4>
+                    <p class="card-text" >{{ materia.description }}</p>
+
+                    <div class="d-flex justify-content-between">
+                        <form action="{% url 'elimar_materia' materia.id %}" method="post" onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta materia?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+
+                        <form action="{% url 'materia_update' materia.id %}" method="get">
+                            <button type="submit" class="btn btn-warning btn-sm">Actualizar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

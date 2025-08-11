@@ -1,0 +1,56 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Project UserControl</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-info navbar-info">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">Secundaria Horizonte Aureo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a href="{% url 'Materias' %}" class="nav-link">Materias</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'Crear_Nueva_Materia' %}" class="nav-link">Registrar Materia</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'Registrar_Profesor' %}" class="nav-link">Registrar Profesor</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'Profesores' %}" class="nav-link">Profesores</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/logout" class="nav-link">Log Out</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a href="/" class="nav-link">Sign In</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/SignIn" class="nav-link">Log In</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <main class="container">
+        {% block contend %}
+        {% endblock %}
+    </main>
+</body>
+</html>
