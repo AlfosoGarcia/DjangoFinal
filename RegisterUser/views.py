@@ -1,12 +1,10 @@
 from django.shortcuts import render
-from django.http import HttpResponse, JsonResponse #llamar html para mostrar en mis vistas
 from .models import Professor,Materias #Importo mi bases de datos desde el archivo models
 from django.shortcuts import get_object_or_404, redirect #si no existe un objeto regresa un error 404 y no tumba la pagina
 from .forms import Create_Newmateria,Create_NewProfesor,Create_Newmateriaisntance,Create_NewProfesorisntace
 from django.contrib .auth .forms import UserCreationForm, AuthenticationForm
 from django.contrib .auth .models import User
 from django.contrib .auth import login, logout, authenticate
-from django import forms
 #Create your views here.
 
 def home(request):
